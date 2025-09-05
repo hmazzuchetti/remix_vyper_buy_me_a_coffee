@@ -38,9 +38,6 @@ def fund():
 def _fund():
     """
     Allows users to send monet to this contract.
-    
-    1. How to send ETH to this contract?
-    A: Global value, using env variables msg.value
     """
     assert self._is_sent_value_enough(msg.value), "Insufficient ETH!!!"
     self.funders.append(msg.sender)
@@ -67,15 +64,15 @@ def get_latest_price() -> int256:
 @view
 def get_minimum_amount_in_wei(min_amount_in_usd: uint256) -> uint256:
     """
-    Converte um valor em USD para o equivalente em Wei,
-    usando o preço do Chainlink ETH/USD (8 casas decimais).
+    Convert USD to Wei,
+    Price from chainlink ETH/USD (8 decimals).
     """
-    # Preço de 1 ETH em USD * 10^8
+    # 1 ETH to USD * 10^8
     eth_price: uint256 = convert(self.get_latest_price(), uint256)
 
-    # Converte USD -> Wei
+    # Convert USD -> Wei
     # Formula: (USD * 10^18 * 10^8) / eth_price
-    # Multiplica por 10^8 para compensar os decimais do Chainlink
+    # Multiplies by 10^8 to adapt to chainlink
     wei_amount: uint256 = (min_amount_in_usd * PRECISION) // eth_price
 
     return wei_amount
